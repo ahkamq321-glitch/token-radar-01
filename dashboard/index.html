@@ -1,14 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip-link" href="#board">Skip to the board</a>
-<main id="board" aria-busy="true"></main>
+<header>
+<h1>Token Radar</h1>
+<p id="summary"></p>
+</header>
+<nav id="tabs">
+<button id="tab-pre" type="button">Pre-token</button>
+<button id="tab-live" type="button">Live</button>
+</nav>
+<div id="controls">
+<input id="q" type="search" placeholder="Search name, slug or category" aria-label="Search">
+<select id="category" aria-label="Category"></select>
+</div>
+<main>
+<table id="board">
+<thead><tr>
+<th data-sort="rank">Rank</th>
+<th data-sort="name">Protocol</th>
+<th data-sort="category">Category</th>
+<th data-sort="tvl_usd">TVL</th>
+<th data-sort="change_7d">7d</th>
+<th data-sort="age_days">Age</th>
+<th data-sort="implied_value_usd">Implied value</th>
+</tr></thead>
+<tbody></tbody>
+</table>
+<section id="set-aside"></section>
+</main>
+<dialog id="detail"><div class="dialog-card"></div></dialog>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>

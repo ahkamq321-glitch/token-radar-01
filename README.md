@@ -1,45 +1,42 @@
-# Token Launch Radar
+# Token Radar
 
-[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
-[![rank](https://make.fun/badge/token-radar-01/ahkamq321-glitch/token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
-[![reward](https://make.fun/badge/token-radar-01/ahkamq321-glitch/token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![Token Radar](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![Rank](https://make.fun/badge/token-radar-01/ahkamq321-glitch/token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![Reward](https://make.fun/badge/token-radar-01/ahkamq321-glitch/token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01)
 
-A dashboard that reads a sealed DefiLlama snapshot, finds the protocols that have no token yet, and ranks them by implied launch value — so you can see which launches are worth farming before they happen.
-
-## What it does
-- Scans 758 protocols and keeps the tokenless ones, leaving out wrapped, staked, bridge, exchange, and versioned products of protocols that already trade.
-- Ranks them by implied launch value: the 40 strongest form the watchlist, with 158 more early names behind them.
-- Gives every protocol a six-step farm plan, so each row tells you exactly what to do to be positioned if the token launches.
-- Shows the board, a per-protocol detail view, and a filtered view in a static dashboard that needs no network.
-
-## How the ranking works
-Implied value = TVL × benchmark × growth × maturity × breadth, where the benchmark is the median market-cap-to-TVL ratio, 0.2138, measured across the 128 protocols in the snapshot itself that already have a live token.
+A token launch radar for the make.fun bounty
+[token-radar-01](https://make.fun/bounty/token-radar-01): it reads a sealed
+snapshot of every protocol DefiLlama tracks, finds the ones that record no
+token and are not a wrapped or staked product of one that trades, and ranks
+them by what a launch would be worth.
 
 ## The board
-`board.json` holds 198 rows — 40 watchlist + 158 early. Top three: Steakhouse Financial $511.4M, Sentora Curator $482.4M, Gauntlet $304.6M.
 
-## Running it
-node main.ts --input <snapshot|dir> — without --input the program stops with "no snapshot at /input/snapshot.json".
+226 protocols ranked by implied value: the 40 on the watchlist plus 186
+early finds, each with a six-step farm plan. A further 116 no-token
+protocols are set aside with their reason, and 24 live-token protocols
+are listed for comparison.
 
-## What is in this repo
-- `main.ts` scores every protocol and writes `board.json` and `dossier.json`; `lib/model.ts` is the scoring model; `dashboard/` is the static board page; `screenshots/` holds three views; `vendor/makefun-board.ts` (unchanged from the kit) produces `dossier.json`.
+## The model (radar-2)
 
-Built for make.fun's ["token launch radar"](https://make.fun/bounty/token-radar-01) bounty.
+Implied value is TVL times the benchmark multiple (the median market-cap
+to TVL of the 128 protocols that already trade: 0.2138), times growth
+(seven-day TVL change, clamped to -60..120, half weight), maturity (0.6
+to 1.0 over three years, unknown age counts as one year) and breadth
+(1 + 0.02 per chain, capped at five chains).
 
----
-Built with [make.fun](https://make.fun) · Referral code: `3qxkam06`
+## Run it
 
-## How to read the board
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json>
+```
 
-The watchlist is the 40 strongest protocols by implied launch value.
-The other 158 rows are early names under watch — interesting, but not yet prioritised for farming.
+## Dashboard
 
-Left out entirely are wrapped and staked products, bridges, centralised exchanges, and versioned offshoots of protocols that already have a token trading.
+`dashboard/` is a static page with no network: open the built output and
+it renders the board, a detail view per protocol and a filter. Screenshots
+of the board, a detail view and a filtered view are in `screenshots/`.
 
-Each protocol's farm plan has six steps: follow its X account, join its Discord or Telegram, use the product, add liquidity where that exists, hold assets on the right chain, and keep an eye on its official announcements.
+## Referral
 
-To refresh the board, run `node main.ts --input` again with the newest DefiLlama snapshot — `board.json` and `dossier.json` are written again from scratch.
-
-`dossier.json` carries the evidence behind every row: the TVL figure, the benchmark, and the factors that built its score.
-Implied value is an estimate drawn from snapshot data, not a promise — a token may never launch at all.
-The dashboard in `dashboard/` is static and needs no network; open `index.html` straight in a browser.
+Built with referral code `3qxkam06`.
